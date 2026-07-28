@@ -2,6 +2,11 @@
 <html lang="en">
 
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudyMate AI</title>
@@ -11,22 +16,39 @@
 
 <body>
 
-    <h1>StudyMate AI</h1>
+    <div class="app">
 
-    <div id="chat-container">
+        <header class="header">
+            <h1>📚 StudyMate AI</h1>
+            <p>Learn smarter, not harder.</p>
+        </header>
 
-    </div>
+        <main class="chat-card">
 
-    <div id="input-area">
+            <div id="chat-container">
 
-        <input
-            type="text"
-            id="message-input"
-            placeholder="Ask me a study question...">
+                <div class="welcome-message">
+                    <h2>Welcome! 👋</h2>
+                    <p>What would you like to study today?</p>
+                </div>
 
-        <button id="send-button">
-            Send
-        </button>
+            </div>
+
+            <div id="input-area">
+
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="Ask anything about your studies..."
+                >
+
+                <button id="send-button">
+                    Send
+                </button>
+
+            </div>
+
+        </main>
 
     </div>
 
