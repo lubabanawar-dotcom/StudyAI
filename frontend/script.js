@@ -18,13 +18,37 @@ sendButton.addEventListener("click", async function () {
 
 });
 
+messageInput.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendButton.click();
+    }
+
+});
+
 function addMessage(sender, text) {
 
-    const message = document.createElement("p");
+    const message = document.createElement("div");
+    message.classList.add("message");
 
-    message.innerHTML = `<strong>${sender}:</strong> ${text}`;
+    if (sender === "You") {
+        message.classList.add("user");
+    }
+    else {
+        message.classList.add("ai");
+    }
+
+    const bubble = document.createElement("div");
+    bubble.classList.add("bubble");
+
+    bubble.innerHTML = marked.parse(text);
+
+    message.appendChild(bubble);
 
     chatContainer.appendChild(message);
+
+    chatContainer.scrollTop = chatContainer.scrollHeight;
 
 }
 
@@ -32,32 +56,31 @@ async function askBackend(question) {
 
     try {
 
-        const response = await fetch(
-            "http://localhost:5211/ask",
-            {
-                method: "POST",
+        const response = await fetch("http://localhost:5211/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: question
+            })
+        });
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+        const text = await response.text();
 
-               body: JSON.stringify({
-                     text: question
-                })
+        console.log("Status:", response.status);
+        console.log("Response:", text);
 
-            }
-        );
+        if (!response.ok) {
+            return text;
+        }
 
-        const data = await response.text();
-
-        return data;
+        return JSON.parse(text);
 
     } catch (error) {
 
         console.error(error);
 
-        return "Something went wrong.";
-
+        return error.toString();
     }
-
 }

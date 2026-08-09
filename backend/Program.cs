@@ -1,4 +1,3 @@
-using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 
@@ -22,7 +21,6 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddOpenApi();
-
 builder.Services.AddHttpClient();
 
 var app = builder.Build();
@@ -39,21 +37,42 @@ app.MapPost("/ask", async (UserMessage message, IHttpClientFactory httpClientFac
 {
     var client = httpClientFactory.CreateClient();
 
-    var requestBody = $$"""
+    var request = new
     {
-      "contents": [
+        system_instruction = new
         {
-          "parts": [
+            parts = new[]
             {
-              "text": "{{message.Text}}"
+                new
+                {
+                    text = StudyMatePrompt.SystemPrompt
+                }
             }
-          ]
+        },
+        contents = new[]
+        {
+            new
+            {
+                parts = new[]
+                {
+                    new
+                    {
+                        text = $"Student Question:\n\n{message.Text}\n\nRemember: Follow the required response format."
+                    }
+                }
+            }
         }
-      ]
-    }
-    """;
+    };
 
-    var content = new StringContent(requestBody, Encoding.UTF8, "application/json");
+    var requestBody = JsonSerializer.Serialize(request);
+
+    Console.WriteLine("========== REQUEST ==========");
+    Console.WriteLine(requestBody);
+
+    var content = new StringContent(
+        requestBody,
+        Encoding.UTF8,
+        "application/json");
 
     var response = await client.PostAsync(
         $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={apiKey}",
@@ -61,11 +80,23 @@ app.MapPost("/ask", async (UserMessage message, IHttpClientFactory httpClientFac
 
     var json = await response.Content.ReadAsStringAsync();
 
+    Console.WriteLine("========== RESPONSE ==========");
+    Console.WriteLine(json);
+
+    if (!response.IsSuccessStatusCode)
+    {
+        return Results.Problem(json);
+    }
+
     using var document = JsonDocument.Parse(json);
 
-    var aiReply = document
-        .RootElement
-        .GetProperty("candidates")[0]
+    if (!document.RootElement.TryGetProperty("candidates", out var candidates))
+    {
+        return Results.Problem(
+            "Gemini did not return any candidates.\n\n" + json);
+    }
+
+    var aiReply = candidates[0]
         .GetProperty("content")
         .GetProperty("parts")[0]
         .GetProperty("text")
@@ -73,7 +104,7 @@ app.MapPost("/ask", async (UserMessage message, IHttpClientFactory httpClientFac
 
     return Results.Ok(aiReply);
 });
- 
+
 app.Run();
 
 public class UserMessage

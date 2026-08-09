@@ -2,37 +2,88 @@
 <html lang="en">
 
 <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyMate AI</title>
+
+    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyMate AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
+    <!-- Styles -->
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
     <div class="app">
 
+        <!-- ================= HEADER ================= -->
+
         <header class="header">
-            <h1>📚 StudyMate AI</h1>
-            <p>Learn smarter, not harder.</p>
+
+            <div class="logo">
+
+                📚
+
+            </div>
+
+            <h1>StudyMate AI</h1>
+
+            <p>
+                Your personal AI tutor for learning, revision and exam preparation.
+            </p>
+
         </header>
 
+        <!-- ================= MAIN CHAT CARD ================= -->
+
         <main class="chat-card">
+
+            <!-- Chat Messages -->
 
             <div id="chat-container">
 
                 <div class="welcome-message">
-                    <h2>Welcome! 👋</h2>
-                    <p>What would you like to study today?</p>
+
+                    <div class="welcome-icon">
+                        🎓
+                    </div>
+
+                    <h2>Welcome to StudyMate!</h2>
+
+                    <p>
+                        Ask questions, understand difficult concepts,
+                        summarize notes and prepare for your exams with AI.
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button class="suggestion">
+                            Explain OOP in simple words
+                        </button>
+
+                        <button class="suggestion">
+                            What is Opportunity Cost?
+                        </button>
+
+                        <button class="suggestion">
+                            Generate 5 practice questions
+                        </button>
+
+                    </div>
+
                 </div>
 
             </div>
+
+            <!-- ================= INPUT ================= -->
 
             <div id="input-area">
 
@@ -40,18 +91,35 @@
                     type="text"
                     id="message-input"
                     placeholder="Ask anything about your studies..."
+                    autocomplete="off"
                 >
 
                 <button id="send-button">
+
                     Send
+
                 </button>
 
             </div>
 
         </main>
 
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <span>
+                Study smarter • Stay curious • Keep learning ✨
+            </span>
+
+        </footer>
+
     </div>
 
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
